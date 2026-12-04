@@ -6,68 +6,83 @@ import Layout from "./components/Layout";
 import Category from "./pages/Category";
 import Dashboard from "./pages/Dashboard";
 import Product from "./pages/Product";
-import Auth from "./pages/Auth";
+import Auth from "./pages/Login";
+import ProtectRoute from "./components/ProtectRoute";
+import AuthProvider from "./context/Auth";
 
 function App() {
-  return (
-    <>
-      <Toaster position="top-right" richColors />
 
-      <BrowserRouter>
-        <Routes>
+    return (
+        <>
+            <Toaster position="top-right" richColors />
 
-          <Route path="/" element={<Navigate to="/admin/dashboard" replace />} />
+            <AuthProvider>
+                <BrowserRouter>
+                    <Routes>
 
-          <Route
-            path="/admin"
-            element={<Navigate to="/admin/dashboard" replace />}
-          />
+                        {/* Login Page */}
+                        <Route
+                            path="/login"
+                            element={<Auth />}
+                        />
 
-          <Route
-            path="/admin/dashboard"
-            element={
-              <Layout>
-                <Dashboard />
-              </Layout>
-            }
-          />
+                        {/* Default Route */}
+                        <Route
+                            path="/"
+                            element={<Navigate to="/admin/dashboard" replace />}
+                        />
 
-          <Route
-            path="/admin/category"
-            element={
-              <Layout>
-                <Category />
-              </Layout>
-            }
-          />
+                        {/* Admin Dashboard */}
+                        <Route
+                            path="/admin"
+                            element={<Navigate to="/admin/dashboard" replace />}
+                        />
 
-          <Route
-            path="/admin/product"
-            element={
-              <Layout>
-                <Product />
-              </Layout>
-            }
-          />
+                        {/* Protected Dashboard Routes */}
+                        <Route
+                            path="/admin/dashboard"
+                            element={
+                                <ProtectRoute>
+                                    <Layout>
+                                        <Dashboard />
+                                    </Layout>
+                                </ProtectRoute>
+                            }
+                        />
 
-          <Route
-            path="/auth"
-            element={
-              <Layout>
-                <Auth />
-              </Layout>
-            }
-          />
+                        <Route
+                            path="/admin/category"
+                            element={
+                                <ProtectRoute>
+                                    <Layout>
+                                        <Category />
+                                    </Layout>
+                                </ProtectRoute>
+                            }
+                        />
 
-          <Route
-            path="*"
-            element={<Navigate to="/admin/dashboard" replace />}
-          />
+                        <Route
+                            path="/admin/product"
+                            element={
+                                <ProtectRoute>
+                                    <Layout>
+                                        <Product />
+                                    </Layout>
+                                </ProtectRoute>
+                            }
+                        />
 
-        </Routes>
-      </BrowserRouter>
-    </>
-  );
+                        {/* Unknown Routes */}
+                        <Route
+                            path="*"
+                            element={<Navigate to="/" replace />}
+                        />
+
+                    </Routes>
+                </BrowserRouter>
+            </AuthProvider>
+        </>
+    );
 }
 
 export default App;

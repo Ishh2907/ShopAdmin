@@ -3,9 +3,10 @@ import UserModel from "../models/user.model.js";
 import Cryptr from "cryptr";
 import { sendEmail } from "../utils/email.service.js";
 import { randomInt } from "crypto";
+import jwt from "jsonwebtoken";
 
 const cryptr = new Cryptr(process.env.SECRET_KEY);
-
+// const jwtSecret = process.env.JWT_SECRET;
 // CREATE CUSTOMER
 
 export const register = async (req, res) => {
@@ -87,7 +88,9 @@ export const login = async (req, res) => {
             });
         }
 
-        res.cookie('token', 'abc123xyz',{
+        const token = jwt.sign({ userId: user._id, email: user.email }, process.env.JWT_SECRET, { expiresIn: '1d' });
+
+        res.cookie('token', token, {
             maxAge: 24 * 60 * 60 * 1000, // 1 day
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production', // Use secure cookies in production
@@ -100,7 +103,8 @@ export const login = async (req, res) => {
             data: {
                 _id: user._id,
                 name: user.name,
-                email: user.email
+                email: user.email,
+                role: user.role
             }
         });
 

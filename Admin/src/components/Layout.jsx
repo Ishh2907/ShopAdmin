@@ -4,11 +4,9 @@ import {
   LayoutDashboard,
   Layers,
   Package,
-  Users,
   Store,
   Search,
-  LogOut,
-  ShieldCheck
+  LogOut
 } from "lucide-react";
 
 function Layout({ children }) {
@@ -30,18 +28,16 @@ function Layout({ children }) {
       name: "Products",
       path: "/admin/product",
       icon: Package
-    },
-    {
-      name: "Authentication",
-      path: "/auth",
-      icon: ShieldCheck
     }
   ];
 
   const handleLogout = () => {
     localStorage.removeItem("isLoggedIn");
-    navigate("/login");
+    localStorage.removeItem("adminName");
+    navigate("/login", { replace: true });
   };
+
+  const adminName = localStorage.getItem("adminName") || "Store Admin";
 
   return (
     <div className="min-h-screen bg-[#f8f5ed] flex">
@@ -74,10 +70,11 @@ function Layout({ children }) {
               <Link
                 key={item.name}
                 to={item.path}
-                className={`flex items-center gap-5 px-5 py-4 mb-2 rounded-xl font-medium transition ${active
+                className={`flex items-center gap-5 px-5 py-4 mb-2 rounded-xl font-medium transition ${
+                  active
                     ? "bg-[#608d75] text-white shadow-md"
                     : "text-gray-300 hover:bg-[#345447]"
-                  }`}
+                }`}
               >
                 <Icon size={23} />
                 <span>{item.name}</span>
@@ -121,11 +118,11 @@ function Layout({ children }) {
 
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-full bg-[#d5f8ef] text-[#008f83] flex items-center justify-center font-bold text-lg">
-                A
+                {adminName.charAt(0).toUpperCase()}
               </div>
 
               <div>
-                <p className="font-semibold text-[#203047]">Store Admin</p>
+                <p className="font-semibold text-[#203047]">{adminName}</p>
                 <p className="text-sm text-gray-400">Administrator</p>
               </div>
             </div>

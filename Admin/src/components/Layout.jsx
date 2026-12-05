@@ -8,10 +8,13 @@ import {
   Search,
   LogOut
 } from "lucide-react";
+import useAuth from '../hooks/useAuth'
 
 function Layout({ children }) {
   const location = useLocation();
   const navigate = useNavigate();
+  const { user } = useAuth();
+  console.log("Logged in user in Layout:", user);
 
   const menuItems = [
     {
@@ -34,10 +37,16 @@ function Layout({ children }) {
   const handleLogout = () => {
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("adminName");
+    localStorage.removeItem("user");
     navigate("/login", { replace: true });
   };
 
-  const adminName = localStorage.getItem("adminName") || "Store Admin";
+  const adminName = user?.name || "Store Admin";
+
+  const adminRole =
+    user?.role === "admin"
+      ? "Administrator"
+      : user?.role || "User";
 
   return (
     <div className="min-h-screen bg-[#f8f5ed] flex">
@@ -98,7 +107,7 @@ function Layout({ children }) {
 
           <div>
             <h2 className="text-xl font-bold text-[#203047]">
-              Welcome, Admin!
+              Welcome, {user?.name || "Admin"}!
             </h2>
             <p className="text-sm text-gray-400">
               Manage your store from here.
@@ -116,14 +125,20 @@ function Layout({ children }) {
               />
             </div>
 
+            {/* Logged-in User Details */}
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-full bg-[#d5f8ef] text-[#008f83] flex items-center justify-center font-bold text-lg">
                 {adminName.charAt(0).toUpperCase()}
               </div>
 
               <div>
-                <p className="font-semibold text-[#203047]">{adminName}</p>
-                <p className="text-sm text-gray-400">Administrator</p>
+                <p className="font-semibold text-[#203047]">
+                  {adminName}
+                </p>
+
+                <p className="text-sm text-gray-400 capitalize">
+                  {adminRole}
+                </p>
               </div>
             </div>
 

@@ -472,4 +472,48 @@ export const updateByID = async (req, res) => {
             success: false
         });
     }
+
 };
+
+
+export const changeUserRole = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { role } = req.body;
+
+        // Only user and admin roles can be assigned
+        if (!["user", "admin"].includes(role)) {
+            return res.status(400).json({
+                message: "Invalid role. Only user or admin can be assigned.",
+                success: false
+            });
+        }
+
+        const updatedUser = await UserModel.findByIdAndUpdate(
+            id,
+            { role },
+            { new: true, runValidators: true }
+        ).select("-password -otp");
+
+        if (!updatedUser) {
+            return res.status(404).json({
+                message: "User not found",
+                success: false
+            });
+        }
+
+        return res.status(200).json({
+            message: "User role updated successfully",
+            success: true,
+            data: updatedUser
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message,
+            success: false
+        });
+    }
+};
+
+

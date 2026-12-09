@@ -9,6 +9,7 @@ import Product from "./pages/Product";
 import Auth from "./pages/Login";
 import ProtectRoute from "./components/ProtectRoute";
 import AuthProvider from "./context/Auth";
+import Users from "./pages/Users";
 
 function App() {
 
@@ -78,7 +79,20 @@ function App() {
                             element={<Navigate to="/" replace />}
                         />
 
+                         <Route
+                        path="/admin/users"
+                        element={
+                            <ProtectRoute>
+                                <Layout>
+                                    <Users />
+                                </Layout>
+                            </ProtectRoute>
+                        }
+                    />
+
                     </Routes>
+
+                   
                 </BrowserRouter>
             </AuthProvider>
         </>

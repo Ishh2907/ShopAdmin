@@ -17,13 +17,9 @@ export default function ProtectRoute({ children }) {
     console.log("Current User:", user);
     console.log("User Role:", user?.role);
 
-    if (user?.role !== 'admin') {
-        return (
-            <div className="p-10 text-red-600 text-xl">
-                Access Denied: You do not have permission to view this page.
-            </div>
-        );
-    }
+    if (!["admin", "superadmin"].includes(user?.role)) {
+    return <div>Access Denied: You do not have permission to view this page.</div>;
+}
 
     return children;
 }

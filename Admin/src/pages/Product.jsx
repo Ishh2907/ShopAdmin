@@ -387,100 +387,98 @@ const Product = () => {
         (product) => !product.stock
     ).length;
 
-    return (
-        <div className="min-h-screen bg-[#f7f8fc] p-5 md:p-7">
+       return (
+        <div className="min-h-screen bg-[#f8f5ed] p-5 md:p-8">
 
             {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 mb-8">
                 <div>
-                    <p className="text-sm text-gray-400 mb-1">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#608d75] mb-2">
                         Dashboard / Products
                     </p>
-
-                    <h1 className="text-2xl md:text-3xl font-bold text-gray-800">
+                    <h1 className="text-3xl font-bold text-[#203b32]">
                         Product Management
                     </h1>
-
-                    <p className="text-gray-500 text-sm mt-2">
+                    <p className="text-sm text-gray-500 mt-2">
                         Manage your products, inventory and product details.
                     </p>
                 </div>
 
                 <button
                     onClick={handleAdd}
-                    className="flex items-center justify-center gap-2 bg-[#009b8c] text-white px-5 py-3 rounded-xl hover:bg-[#008577] transition shadow-lg shadow-teal-100"
+                    className="flex items-center justify-center gap-2 bg-[#203b32] text-white px-6 py-3.5 rounded-xl hover:bg-[#345747] transition-all duration-300 shadow-lg shadow-[#203b32]/15 hover:-translate-y-1"
                 >
                     <Plus size={19} />
                     Add New Product
                 </button>
-
             </div>
 
             {/* Statistics */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
 
-                <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                <div className="bg-white rounded-2xl p-5 border border-[#e9e5db] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+                    <div className="absolute top-0 left-0 w-full h-1 bg-[#608d75]" />
                     <div className="flex justify-between items-center">
-                        <div className="p-3 bg-purple-50 text-purple-600 rounded-xl">
-                            <Package size={22} />
+                        <div className="p-3 bg-[#edf4ef] text-[#345747] rounded-xl">
+                            <Package size={23} />
                         </div>
-                        <TrendingUp size={18} className="text-green-500" />
+                        <TrendingUp size={18} className="text-[#608d75]" />
                     </div>
-
-                    <p className="text-sm text-gray-500 mt-4">Total Products</p>
-                    <h2 className="text-2xl font-bold text-gray-800 mt-1">
+                    <p className="text-sm text-gray-500 mt-5">Total Products</p>
+                    <h2 className="text-3xl font-bold text-[#203b32] mt-1">
                         {products.length}
                     </h2>
+                    <p className="text-xs text-gray-400 mt-2">Products in your store</p>
                 </div>
 
-                <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-                    <div className="p-3 bg-green-50 text-green-600 rounded-xl w-fit">
-                        <ShoppingBag size={22} />
+                <div className="bg-white rounded-2xl p-5 border border-[#e9e5db] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+                    <div className="absolute top-0 left-0 w-full h-1 bg-[#608d75]" />
+                    <div className="p-3 bg-green-50 text-green-700 rounded-xl w-fit">
+                        <ShoppingBag size={23} />
                     </div>
-
-                    <p className="text-sm text-gray-500 mt-4">Active Products</p>
-                    <h2 className="text-2xl font-bold text-gray-800 mt-1">
+                    <p className="text-sm text-gray-500 mt-5">Active Products</p>
+                    <h2 className="text-3xl font-bold text-[#203b32] mt-1">
                         {activeProducts}
                     </h2>
+                    <p className="text-xs text-gray-400 mt-2">Currently active</p>
                 </div>
 
-                <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-                    <div className="p-3 bg-orange-50 text-orange-600 rounded-xl w-fit">
-                        <Tags size={22} />
+                <div className="bg-white rounded-2xl p-5 border border-[#e9e5db] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+                    <div className="absolute top-0 left-0 w-full h-1 bg-[#d59b76]" />
+                    <div className="p-3 bg-orange-50 text-[#b77950] rounded-xl w-fit">
+                        <Tags size={23} />
                     </div>
-
-                    <p className="text-sm text-gray-500 mt-4">Categories</p>
-                    <h2 className="text-2xl font-bold text-gray-800 mt-1">
+                    <p className="text-sm text-gray-500 mt-5">Categories</p>
+                    <h2 className="text-3xl font-bold text-[#203b32] mt-1">
                         {categories.length}
                     </h2>
+                    <p className="text-xs text-gray-400 mt-2">Available categories</p>
                 </div>
 
-                <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                <div className="bg-white rounded-2xl p-5 border border-[#e9e5db] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+                    <div className="absolute top-0 left-0 w-full h-1 bg-red-400" />
                     <div className="p-3 bg-red-50 text-red-600 rounded-xl w-fit">
-                        <Package size={22} />
+                        <Package size={23} />
                     </div>
-
-                    <p className="text-sm text-gray-500 mt-4">Out of Stock</p>
-                    <h2 className="text-2xl font-bold text-gray-800 mt-1">
+                    <p className="text-sm text-gray-500 mt-5">Out of Stock</p>
+                    <h2 className="text-3xl font-bold text-[#203b32] mt-1">
                         {outOfStock}
                     </h2>
+                    <p className="text-xs text-gray-400 mt-2">Products unavailable</p>
                 </div>
 
             </div>
 
             {/* Product List */}
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <div className="bg-white rounded-2xl border border-[#e9e5db] shadow-sm overflow-hidden">
 
-                <div className="p-5 md:p-6 border-b border-gray-100">
-
+                <div className="p-5 md:p-6 border-b border-[#eeeae1]">
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
 
                         <div>
-                            <h2 className="text-lg font-bold text-gray-800">
+                            <h2 className="text-xl font-bold text-[#203b32]">
                                 All Products
                             </h2>
-
                             <p className="text-sm text-gray-400 mt-1">
                                 {filteredProducts.length} products found
                             </p>
@@ -493,13 +491,12 @@ const Product = () => {
                                     size={18}
                                     className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
                                 />
-
                                 <input
                                     type="text"
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
                                     placeholder="Search products..."
-                                    className="w-full sm:w-64 pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm outline-none focus:border-gray-400"
+                                    className="w-full sm:w-64 pl-10 pr-4 py-3 bg-[#faf9f6] border border-[#e9e5db] rounded-xl text-sm outline-none focus:border-[#608d75] focus:ring-2 focus:ring-[#608d75]/10 transition"
                                 />
                             </div>
 
@@ -508,11 +505,10 @@ const Product = () => {
                                     size={16}
                                     className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
                                 />
-
                                 <select
                                     value={filter}
                                     onChange={(e) => setFilter(e.target.value)}
-                                    className="w-full sm:w-44 pl-9 pr-8 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm outline-none appearance-none"
+                                    className="w-full sm:w-44 pl-9 pr-9 py-3 bg-[#faf9f6] border border-[#e9e5db] rounded-xl text-sm outline-none focus:border-[#608d75] appearance-none cursor-pointer"
                                 >
                                     <option value="All">All Products</option>
                                     <option value="Active">Active</option>
@@ -520,7 +516,6 @@ const Product = () => {
                                     <option value="In Stock">In Stock</option>
                                     <option value="Out of Stock">Out of Stock</option>
                                 </select>
-
                                 <ChevronDown
                                     size={15}
                                     className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
@@ -528,17 +523,14 @@ const Product = () => {
                             </div>
 
                         </div>
-
                     </div>
-
                 </div>
 
                 {/* Table */}
                 <div className="overflow-x-auto">
-
                     <table className="w-full text-left">
 
-                        <thead className="bg-gray-50/80 text-gray-500 text-xs uppercase tracking-wider">
+                        <thead className="bg-[#f7f6f1] text-[#60746a] text-xs uppercase tracking-wider">
                             <tr>
                                 <th className="px-6 py-4 font-semibold">Product</th>
                                 <th className="px-6 py-4 font-semibold">SKU</th>
@@ -550,60 +542,53 @@ const Product = () => {
                             </tr>
                         </thead>
 
-                        <tbody className="divide-y divide-gray-100">
+                        <tbody className="divide-y divide-[#f0ede6]">
 
                             {loading ? (
-
                                 <tr>
                                     <td colSpan="7" className="text-center py-16 text-gray-400">
-                                        Loading products...
+                                        <div className="flex flex-col items-center gap-3">
+                                            <div className="w-8 h-8 border-4 border-[#dce8df] border-t-[#345747] rounded-full animate-spin" />
+                                            Loading products...
+                                        </div>
                                     </td>
                                 </tr>
-
                             ) : filteredProducts.length === 0 ? (
-
                                 <tr>
                                     <td colSpan="7" className="text-center py-16">
-                                        <Package size={38} className="mx-auto text-gray-300 mb-3" />
-
-                                        <p className="font-medium text-gray-600">
+                                        <div className="w-16 h-16 bg-[#f4f3ed] rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                            <Package size={30} className="text-[#9eaa9f]" />
+                                        </div>
+                                        <p className="font-semibold text-[#203b32]">
                                             No products found
                                         </p>
-
                                         <p className="text-sm text-gray-400 mt-1">
                                             Try adding a product or changing your search.
                                         </p>
                                     </td>
                                 </tr>
-
                             ) : (
-
                                 filteredProducts.map((product) => (
-
                                     <tr
                                         key={product._id}
-                                        className="hover:bg-gray-50/70 transition"
+                                        className="hover:bg-[#faf9f6] transition-colors duration-200"
                                     >
 
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-3 min-w-52">
-
                                                 <img
                                                     src={product.thumbnail}
                                                     alt={product.name}
-                                                    className="w-12 h-12 rounded-xl object-cover bg-gray-100 border border-gray-100"
+                                                    className="w-14 h-14 rounded-xl object-cover bg-gray-100 border border-[#eeeae1] shadow-sm"
                                                 />
-
                                                 <div>
-                                                    <p className="font-semibold text-gray-800 text-sm">
+                                                    <p className="font-semibold text-[#203b32] text-sm">
                                                         {product.name}
                                                     </p>
-
                                                     <p className="text-xs text-gray-400 mt-1">
                                                         {product.color || "No color added"}
                                                     </p>
                                                 </div>
-
                                             </div>
                                         </td>
 
@@ -616,22 +601,22 @@ const Product = () => {
                                         </td>
 
                                         <td className="px-6 py-4">
-                                            <p className="font-semibold text-gray-800 text-sm">
+                                            <p className="font-bold text-[#203b32] text-sm">
                                                 ₹{product.price}
                                             </p>
-
                                             {product.discount > 0 && (
-                                                <p className="text-xs text-green-600 mt-1">
+                                                <p className="text-xs text-[#608d75] font-semibold mt-1">
                                                     {product.discount}% off
                                                 </p>
                                             )}
                                         </td>
 
                                         <td className="px-6 py-4">
-                                            <span className={`text-xs font-medium px-3 py-1.5 rounded-full ${product.stock
-                                                ? "bg-green-50 text-green-700"
-                                                : "bg-red-50 text-red-600"
-                                                }`}>
+                                            <span className={`text-xs font-semibold px-3 py-1.5 rounded-full ${
+                                                product.stock
+                                                    ? "bg-[#edf4ef] text-[#345747]"
+                                                    : "bg-red-50 text-red-600"
+                                            }`}>
                                                 {product.stock ? "In Stock" : "Out of Stock"}
                                             </span>
                                         </td>
@@ -639,79 +624,70 @@ const Product = () => {
                                         <td className="px-6 py-4">
                                             <button
                                                 onClick={() => handleStatusChange(product)}
-                                                className={`text-xs font-semibold px-3 py-1.5 rounded-full ${product.isActive
-                                                    ? "bg-emerald-50 text-emerald-700"
-                                                    : "bg-gray-100 text-gray-500"
-                                                    }`}
+                                                className={`text-xs font-semibold px-3 py-1.5 rounded-full transition-all hover:scale-105 ${
+                                                    product.isActive
+                                                        ? "bg-[#edf4ef] text-[#345747] hover:bg-[#dceadf]"
+                                                        : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                                                }`}
                                             >
                                                 {product.isActive ? "Active" : "Inactive"}
                                             </button>
                                         </td>
 
                                         <td className="px-6 py-4">
-                                            <div className="flex justify-center gap-1">
-
+                                            <div className="flex justify-center gap-2">
                                                 <button
                                                     onClick={() => setViewProduct(product)}
-                                                    className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+                                                    className="p-2.5 rounded-xl text-[#60746a] bg-[#f4f3ed] hover:bg-[#e7ede7] hover:text-[#203b32] transition"
                                                     title="View"
                                                 >
-                                                    <Eye size={17} />
+                                                    <Eye size={16} />
                                                 </button>
 
                                                 <button
                                                     onClick={() => handleEdit(product)}
-                                                    className="p-2 rounded-lg text-blue-600 hover:bg-blue-50"
+                                                    className="p-2.5 rounded-xl text-[#527b65] bg-[#edf4ef] hover:bg-[#dceadf] transition"
                                                     title="Edit"
                                                 >
-                                                    <Pencil size={17} />
+                                                    <Pencil size={16} />
                                                 </button>
 
                                                 <button
                                                     onClick={() => handleDelete(product._id)}
-                                                    className="p-2 rounded-lg text-red-500 hover:bg-red-50"
+                                                    className="p-2.5 rounded-xl text-red-500 bg-red-50 hover:bg-red-100 transition"
                                                     title="Delete"
                                                 >
-                                                    <Trash2 size={17} />
+                                                    <Trash2 size={16} />
                                                 </button>
-
                                             </div>
                                         </td>
 
                                     </tr>
-
                                 ))
-
                             )}
 
                         </tbody>
-
                     </table>
-
                 </div>
-
             </div>
-
 
             {/* Add / Edit Modal */}
             {showModal && (
-                <div className="fixed inset-0 z-50 bg-gray-950/60 backdrop-blur-sm flex items-center justify-center p-3 md:p-6">
+                <div className="fixed inset-0 z-50 bg-[#14251e]/65 backdrop-blur-sm flex items-center justify-center p-3 md:p-6">
 
-                    <div className="bg-white w-full max-w-4xl max-h-[94vh] overflow-y-auto rounded-3xl shadow-2xl">
+                    <div className="bg-[#faf9f6] w-full max-w-4xl max-h-[94vh] overflow-y-auto rounded-3xl shadow-2xl">
 
-                        {/* Header */}
-                        <div className="sticky top-0 z-20 bg-gradient-to-r from-[#007f73] to-[#009b8c] px-6 py-6 flex justify-between items-center">
-
+                        {/* Modal Header */}
+                        <div className="sticky top-0 z-20 bg-[#203b32] px-6 py-5 flex justify-between items-center">
                             <div className="flex items-center gap-4">
-                                <div className="bg-white/20 p-3 rounded-2xl">
-                                    <ShoppingBag size={25} className="text-white" />
+                                <div className="bg-white/10 p-3 rounded-2xl">
+                                    <ShoppingBag size={24} className="text-white" />
                                 </div>
-
                                 <div>
                                     <h2 className="text-xl font-bold text-white">
                                         {editProduct ? "Edit Product" : "Add New Product"}
                                     </h2>
-                                    <p className="text-sm text-teal-50 mt-1">
+                                    <p className="text-sm text-[#c5d5ca] mt-1">
                                         Fill in the details to manage your product
                                     </p>
                                 </div>
@@ -723,59 +699,23 @@ const Product = () => {
                                     setShowModal(false);
                                     resetForm();
                                 }}
-                                className="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition"
+                                className="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition"
                             >
                                 <X size={21} />
                             </button>
                         </div>
 
-                        <div className="bg-white border border-gray-200 rounded-xl p-5">
-                            <h3 className="text-lg font-semibold text-gray-800 mb-4">
-                                Product Visibility & Labels
-                            </h3>
-
-                            <div className="grid grid-cols-2 gap-4">
-
-                                {[
-                                    { label: "Active", value: isActive, setter: setIsActive },
-                                    { label: "Featured", value: isFeatured, setter: setIsFeatured },
-                                    { label: "New Arrival", value: isNewArrival, setter: setIsNewArrival },
-                                    { label: "Best Seller", value: isBestSeller, setter: setIsBestSeller },
-                                    { label: "On Sale", value: isSale, setter: setIsSale },
-                                ].map((item) => (
-                                    <label
-                                        key={item.label}
-                                        className="flex items-center justify-between p-3 rounded-lg border border-gray-200 cursor-pointer hover:bg-gray-50"
-                                    >
-                                        <span className="text-sm font-medium text-gray-700">
-                                            {item.label}
-                                        </span>
-
-                                        <input
-                                            type="checkbox"
-                                            checked={item.value}
-                                            onChange={(e) => item.setter(e.target.checked)}
-                                            className="w-5 h-5 accent-[#009b8c] cursor-pointer"
-                                        />
-                                    </label>
-                                ))}
-
-                            </div>
-                        </div>
-
-                        <form onSubmit={handleSubmit} className="p-5 md:p-7 space-y-6"></form>
-
                         <form onSubmit={handleSubmit} className="p-5 md:p-7 space-y-6">
 
                             {/* Basic Information */}
-                            <div className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
+                            <div className="bg-white border border-[#e9e5db] rounded-2xl p-5 md:p-6 shadow-sm">
 
-                                <div className="flex items-center gap-3 mb-5">
-                                    <div className="p-2.5 bg-teal-50 text-[#009b8c] rounded-xl">
+                                <div className="flex items-center gap-3 mb-6">
+                                    <div className="p-3 bg-[#edf4ef] text-[#345747] rounded-xl">
                                         <Package size={21} />
                                     </div>
                                     <div>
-                                        <h3 className="font-bold text-gray-800">
+                                        <h3 className="font-bold text-[#203b32]">
                                             Basic Information
                                         </h3>
                                         <p className="text-xs text-gray-400 mt-1">
@@ -795,7 +735,7 @@ const Product = () => {
                                             value={name}
                                             onChange={(e) => setName(e.target.value)}
                                             placeholder="Enter product name"
-                                            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-[#009b8c] focus:ring-2 focus:ring-teal-50 transition"
+                                            className="w-full bg-[#faf9f6] border border-[#e9e5db] rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-[#608d75] focus:ring-2 focus:ring-[#608d75]/10 transition"
                                             required
                                         />
                                     </div>
@@ -809,7 +749,7 @@ const Product = () => {
                                             value={sku}
                                             onChange={(e) => setSku(e.target.value)}
                                             placeholder="Example: DRESS001"
-                                            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-[#009b8c] focus:ring-2 focus:ring-teal-50 transition"
+                                            className="w-full bg-[#faf9f6] border border-[#e9e5db] rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-[#608d75] focus:ring-2 focus:ring-[#608d75]/10 transition"
                                             required
                                         />
                                     </div>
@@ -824,7 +764,7 @@ const Product = () => {
                                             value={price}
                                             onChange={(e) => setPrice(e.target.value)}
                                             placeholder="Enter product price"
-                                            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-[#009b8c] focus:ring-2 focus:ring-teal-50 transition"
+                                            className="w-full bg-[#faf9f6] border border-[#e9e5db] rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-[#608d75] focus:ring-2 focus:ring-[#608d75]/10 transition"
                                             required
                                         />
                                     </div>
@@ -839,7 +779,7 @@ const Product = () => {
                                             value={discount}
                                             onChange={(e) => setDiscount(e.target.value)}
                                             placeholder="Enter discount percentage"
-                                            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-[#009b8c] focus:ring-2 focus:ring-teal-50 transition"
+                                            className="w-full bg-[#faf9f6] border border-[#e9e5db] rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-[#608d75] focus:ring-2 focus:ring-[#608d75]/10 transition"
                                         />
                                     </div>
 
@@ -850,7 +790,7 @@ const Product = () => {
                                         <select
                                             value={category}
                                             onChange={(e) => setCategory(e.target.value)}
-                                            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-[#009b8c] focus:ring-2 focus:ring-teal-50 transition"
+                                            className="w-full bg-[#faf9f6] border border-[#e9e5db] rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-[#608d75] transition"
                                             required
                                         >
                                             <option value="">Select category</option>
@@ -871,7 +811,7 @@ const Product = () => {
                                             value={color}
                                             onChange={(e) => setColor(e.target.value)}
                                             placeholder="Example: Pink"
-                                            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-[#009b8c] focus:ring-2 focus:ring-teal-50 transition"
+                                            className="w-full bg-[#faf9f6] border border-[#e9e5db] rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-[#608d75] transition"
                                         />
                                     </div>
 
@@ -884,7 +824,7 @@ const Product = () => {
                                             value={fabric}
                                             onChange={(e) => setFabric(e.target.value)}
                                             placeholder="Example: Cotton"
-                                            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-[#009b8c] focus:ring-2 focus:ring-teal-50 transition"
+                                            className="w-full bg-[#faf9f6] border border-[#e9e5db] rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-[#608d75] transition"
                                         />
                                     </div>
 
@@ -897,7 +837,7 @@ const Product = () => {
                                             value={description}
                                             onChange={(e) => setDescription(e.target.value)}
                                             placeholder="Short product description"
-                                            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-[#009b8c] focus:ring-2 focus:ring-teal-50 transition"
+                                            className="w-full bg-[#faf9f6] border border-[#e9e5db] rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-[#608d75] transition"
                                             required
                                         />
                                     </div>
@@ -906,19 +846,18 @@ const Product = () => {
                             </div>
 
                             {/* Product Options */}
-                            <div className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
+                            <div className="bg-white border border-[#e9e5db] rounded-2xl p-5 md:p-6 shadow-sm">
 
-                                <div className="flex items-center gap-3 mb-5">
-                                    <div className="p-2.5 bg-orange-50 text-orange-500 rounded-xl">
+                                <div className="flex items-center gap-3 mb-6">
+                                    <div className="p-3 bg-[#f8eee7] text-[#b77950] rounded-xl">
                                         <Tags size={21} />
                                     </div>
-
                                     <div>
-                                        <h3 className="font-bold text-gray-800">
-                                            Product Options
+                                        <h3 className="font-bold text-[#203b32]">
+                                            Product Visibility & Options
                                         </h3>
                                         <p className="text-xs text-gray-400 mt-1">
-                                            Manage product status, labels and availability
+                                            Manage product labels and availability
                                         </p>
                                     </div>
                                 </div>
@@ -933,43 +872,39 @@ const Product = () => {
                                         { label: "On Sale", description: "Show as a sale product", value: isSale, setter: setIsSale },
                                         { label: "In Stock", description: "Product availability", value: stock, setter: setStock },
                                     ].map((item) => (
-
-                                        <div
+                                        <label
                                             key={item.label}
-                                            className="bg-teal-50/50 border border-teal-100 rounded-2xl p-4 flex items-center justify-between"
+                                            className="bg-[#f8faf7] border border-[#e5ece5] rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-[#9ab6a2] hover:bg-[#f1f6f1] transition"
                                         >
                                             <div>
-                                                <p className="font-semibold text-gray-700 text-sm">
+                                                <p className="font-semibold text-[#203b32] text-sm">
                                                     {item.label}
                                                 </p>
                                                 <p className="text-xs text-gray-400 mt-1">
                                                     {item.description}
                                                 </p>
                                             </div>
-
                                             <input
                                                 type="checkbox"
                                                 checked={item.value}
                                                 onChange={(e) => item.setter(e.target.checked)}
-                                                className="w-5 h-5 accent-[#009b8c] cursor-pointer"
+                                                className="w-5 h-5 accent-[#345747] cursor-pointer"
                                             />
-                                        </div>
-
+                                        </label>
                                     ))}
 
                                 </div>
                             </div>
 
                             {/* Size Chart */}
-                            <div className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
+                            <div className="bg-white border border-[#e9e5db] rounded-2xl p-5 md:p-6 shadow-sm">
 
-                                <div className="flex items-center gap-3 mb-5">
-                                    <div className="p-2.5 bg-purple-50 text-purple-600 rounded-xl">
+                                <div className="flex items-center gap-3 mb-6">
+                                    <div className="p-3 bg-[#f1eef8] text-purple-600 rounded-xl">
                                         <Tags size={21} />
                                     </div>
-
                                     <div>
-                                        <h3 className="font-bold text-gray-800">
+                                        <h3 className="font-bold text-[#203b32]">
                                             Size Chart
                                         </h3>
                                         <p className="text-xs text-gray-400 mt-1">
@@ -978,31 +913,26 @@ const Product = () => {
                                     </div>
                                 </div>
 
-                                {/* Size Selection */}
                                 <div className="mb-5">
-
                                     <label className="text-sm font-semibold text-gray-600 block mb-3">
                                         Select Product Sizes
                                     </label>
 
                                     <div className="flex flex-wrap gap-3">
-
                                         {["S", "M", "L", "XL"].map((size) => (
-
                                             <button
                                                 key={size}
                                                 type="button"
                                                 onClick={() => handleSizeToggle(size)}
-                                                className={`w-14 h-12 rounded-xl font-bold text-sm border transition ${selectedSizes.includes(size)
-                                                    ? "bg-[#009b8c] text-white border-[#009b8c] shadow-md shadow-teal-100"
-                                                    : "bg-gray-50 text-gray-600 border-gray-200 hover:border-[#009b8c] hover:text-[#009b8c]"
-                                                    }`}
+                                                className={`w-14 h-12 rounded-xl font-bold text-sm border transition-all duration-200 ${
+                                                    selectedSizes.includes(size)
+                                                        ? "bg-[#203b32] text-white border-[#203b32] shadow-md shadow-[#203b32]/15"
+                                                        : "bg-[#faf9f6] text-gray-600 border-[#e9e5db] hover:border-[#608d75] hover:text-[#345747]"
+                                                }`}
                                             >
                                                 {size}
                                             </button>
-
                                         ))}
-
                                     </div>
 
                                     <p className="text-xs text-gray-400 mt-3">
@@ -1010,20 +940,17 @@ const Product = () => {
                                     </p>
                                 </div>
 
-                                {/* Selected Sizes */}
-                                <div className="bg-teal-50/50 border border-teal-100 rounded-xl p-4 mb-5">
-
-                                    <p className="text-sm font-semibold text-gray-700 mb-2">
+                                <div className="bg-[#f3f7f2] border border-[#e3ebe1] rounded-xl p-4 mb-5">
+                                    <p className="text-sm font-semibold text-[#203b32] mb-3">
                                         Available Sizes
                                     </p>
 
                                     <div className="flex flex-wrap gap-2">
-
                                         {selectedSizes.length > 0 ? (
                                             selectedSizes.map((size) => (
                                                 <span
                                                     key={size}
-                                                    className="bg-white text-[#008577] border border-teal-200 px-3 py-1.5 rounded-lg text-xs font-bold"
+                                                    className="bg-white text-[#345747] border border-[#dce8df] px-3 py-1.5 rounded-lg text-xs font-bold"
                                                 >
                                                     {size}
                                                 </span>
@@ -1033,11 +960,9 @@ const Product = () => {
                                                 No size selected
                                             </p>
                                         )}
-
                                     </div>
                                 </div>
 
-                                {/* Measurements */}
                                 <label className="text-sm font-semibold text-gray-600 block mb-2">
                                     Size Measurements (JSON)
                                 </label>
@@ -1046,25 +971,23 @@ const Product = () => {
                                     value={sizechart}
                                     onChange={(e) => setSizechart(e.target.value)}
                                     rows="8"
-                                    className="w-full bg-gray-50 border border-gray-200 rounded-xl p-4 text-sm font-mono outline-none focus:bg-white focus:border-[#009b8c] focus:ring-2 focus:ring-teal-50 transition"
+                                    className="w-full bg-[#faf9f6] border border-[#e9e5db] rounded-xl p-4 text-sm font-mono outline-none focus:bg-white focus:border-[#608d75] focus:ring-2 focus:ring-[#608d75]/10 transition"
                                 />
 
                                 <p className="text-xs text-gray-400 mt-2">
                                     Edit bust, waist, hip and length measurements if required.
                                 </p>
-
                             </div>
 
-
                             {/* Product Image */}
-                            <div className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
+                            <div className="bg-white border border-[#e9e5db] rounded-2xl p-5 md:p-6 shadow-sm">
 
-                                <div className="flex items-center gap-3 mb-5">
-                                    <div className="p-2.5 bg-pink-50 text-pink-500 rounded-xl">
+                                <div className="flex items-center gap-3 mb-6">
+                                    <div className="p-3 bg-[#f8eee7] text-[#b77950] rounded-xl">
                                         <ImagePlus size={21} />
                                     </div>
                                     <div>
-                                        <h3 className="font-bold text-gray-800">
+                                        <h3 className="font-bold text-[#203b32]">
                                             Product Image
                                         </h3>
                                         <p className="text-xs text-gray-400 mt-1">
@@ -1075,20 +998,16 @@ const Product = () => {
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
 
-                                    <label className="min-h-48 border-2 border-dashed border-teal-200 bg-teal-50/30 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:bg-teal-50 hover:border-[#009b8c] transition p-5">
-
+                                    <label className="min-h-48 border-2 border-dashed border-[#b8cdbd] bg-[#f5f8f4] rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:bg-[#edf4ef] hover:border-[#608d75] transition-all duration-300 p-5">
                                         <div className="bg-white p-4 rounded-2xl shadow-sm mb-3">
-                                            <ImagePlus size={30} className="text-[#009b8c]" />
+                                            <ImagePlus size={30} className="text-[#345747]" />
                                         </div>
-
-                                        <span className="text-sm font-bold text-gray-700">
+                                        <span className="text-sm font-bold text-[#203b32]">
                                             Click to upload image
                                         </span>
-
                                         <span className="text-xs text-gray-400 mt-2">
                                             JPG, PNG, WEBP · Max 2 MB
                                         </span>
-
                                         <input
                                             type="file"
                                             accept="image/jpeg,image/png,image/webp,image/svg+xml"
@@ -1097,16 +1016,15 @@ const Product = () => {
                                         />
                                     </label>
 
-                                    <div className="min-h-48 bg-gray-50 border border-gray-100 rounded-2xl flex flex-col items-center justify-center p-4">
-
+                                    <div className="min-h-48 bg-[#faf9f6] border border-[#e9e5db] rounded-2xl flex flex-col items-center justify-center p-4">
                                         {preview ? (
                                             <>
                                                 <img
                                                     src={preview}
                                                     alt="Product Preview"
-                                                    className="w-36 h-36 object-cover rounded-2xl shadow-md border border-gray-200"
+                                                    className="w-36 h-36 object-cover rounded-2xl shadow-md border border-[#e9e5db]"
                                                 />
-                                                <p className="text-xs text-teal-700 font-semibold mt-3">
+                                                <p className="text-xs text-[#345747] font-semibold mt-3">
                                                     Image Preview
                                                 </p>
                                             </>
@@ -1118,7 +1036,6 @@ const Product = () => {
                                                 </p>
                                             </>
                                         )}
-
                                     </div>
 
                                 </div>
@@ -1139,7 +1056,7 @@ const Product = () => {
                                         setShowModal(false);
                                         resetForm();
                                     }}
-                                    className="px-7 py-3 rounded-xl border border-gray-200 text-gray-600 text-sm font-semibold hover:bg-gray-100 transition"
+                                    className="px-7 py-3 rounded-xl border border-[#dedbd2] text-gray-600 text-sm font-semibold hover:bg-[#f0eee7] transition"
                                 >
                                     Cancel
                                 </button>
@@ -1147,7 +1064,7 @@ const Product = () => {
                                 <button
                                     type="submit"
                                     disabled={saving}
-                                    className="px-8 py-3 rounded-xl bg-[#009b8c] text-white text-sm font-bold hover:bg-[#008577] shadow-lg shadow-teal-100 transition disabled:opacity-50"
+                                    className="px-8 py-3 rounded-xl bg-[#203b32] text-white text-sm font-bold hover:bg-[#345747] shadow-lg shadow-[#203b32]/15 transition-all disabled:opacity-50"
                                 >
                                     {saving
                                         ? "Saving..."
@@ -1164,22 +1081,25 @@ const Product = () => {
                 </div>
             )}
 
-
             {/* View Product Modal */}
             {viewProduct && (
+                <div className="fixed inset-0 z-50 bg-[#14251e]/65 backdrop-blur-sm flex items-center justify-center p-4">
 
-                <div className="fixed inset-0 z-50 bg-gray-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div className="bg-[#faf9f6] w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden">
 
-                    <div className="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden">
-
-                        <div className="flex justify-between items-center p-5 border-b">
-                            <h2 className="text-lg font-bold text-gray-800">
-                                Product Details
-                            </h2>
+                        <div className="flex justify-between items-center p-5 bg-[#203b32]">
+                            <div>
+                                <h2 className="text-lg font-bold text-white">
+                                    Product Details
+                                </h2>
+                                <p className="text-xs text-[#c5d5ca] mt-1">
+                                    View product information
+                                </p>
+                            </div>
 
                             <button
                                 onClick={() => setViewProduct(null)}
-                                className="p-2 bg-gray-100 rounded-lg hover:bg-gray-200"
+                                className="p-2.5 bg-white/10 rounded-xl hover:bg-white/20 text-white transition"
                             >
                                 <X size={19} />
                             </button>
@@ -1190,43 +1110,43 @@ const Product = () => {
                             <img
                                 src={viewProduct.thumbnail}
                                 alt={viewProduct.name}
-                                className="w-full h-56 object-cover rounded-xl bg-gray-100"
+                                className="w-full h-56 object-cover rounded-2xl bg-gray-100 border border-[#e9e5db]"
                             />
 
-                            <h3 className="text-xl font-bold text-gray-800 mt-5">
+                            <h3 className="text-xl font-bold text-[#203b32] mt-5">
                                 {viewProduct.name}
                             </h3>
 
-                            <p className="text-gray-500 text-sm mt-2">
+                            <p className="text-gray-500 text-sm mt-2 leading-relaxed">
                                 {viewProduct.description}
                             </p>
 
                             <div className="grid grid-cols-2 gap-4 mt-5">
 
-                                <div className="bg-gray-50 p-3 rounded-xl">
+                                <div className="bg-white border border-[#e9e5db] p-4 rounded-xl">
                                     <p className="text-xs text-gray-400">Price</p>
-                                    <p className="font-bold text-gray-800 mt-1">
+                                    <p className="font-bold text-[#203b32] mt-1">
                                         ₹{viewProduct.price}
                                     </p>
                                 </div>
 
-                                <div className="bg-gray-50 p-3 rounded-xl">
+                                <div className="bg-white border border-[#e9e5db] p-4 rounded-xl">
                                     <p className="text-xs text-gray-400">SKU</p>
-                                    <p className="font-bold text-gray-800 mt-1">
+                                    <p className="font-bold text-[#203b32] mt-1">
                                         {viewProduct.sku}
                                     </p>
                                 </div>
 
-                                <div className="bg-gray-50 p-3 rounded-xl">
+                                <div className="bg-white border border-[#e9e5db] p-4 rounded-xl">
                                     <p className="text-xs text-gray-400">Color</p>
-                                    <p className="font-bold text-gray-800 mt-1">
+                                    <p className="font-bold text-[#203b32] mt-1">
                                         {viewProduct.color || "N/A"}
                                     </p>
                                 </div>
 
-                                <div className="bg-gray-50 p-3 rounded-xl">
+                                <div className="bg-white border border-[#e9e5db] p-4 rounded-xl">
                                     <p className="text-xs text-gray-400">Fabric</p>
-                                    <p className="font-bold text-gray-800 mt-1">
+                                    <p className="font-bold text-[#203b32] mt-1">
                                         {viewProduct.fabric || "N/A"}
                                     </p>
                                 </div>
@@ -1235,17 +1155,14 @@ const Product = () => {
 
                             <button
                                 onClick={() => setViewProduct(null)}
-                                className="w-full bg-gray-900 text-white py-3 rounded-xl mt-5 hover:bg-gray-700"
+                                className="w-full bg-[#203b32] text-white py-3 rounded-xl mt-5 hover:bg-[#345747] transition font-semibold"
                             >
                                 Close
                             </button>
 
                         </div>
-
                     </div>
-
                 </div>
-
             )}
 
         </div>

@@ -190,12 +190,18 @@ function Category() {
     };
 
     return (
-        <div>
+        <div className="space-y-8">
 
             {/* Heading */}
-            <div className="flex items-center justify-between mb-7">
+            <div className="flex items-center justify-between flex-wrap gap-5">
+
                 <div>
-                    <h1 className="text-4xl font-bold text-[#203047]">
+                    <div className="flex items-center gap-2 text-sm text-[#608d75] font-semibold mb-2">
+                        <Layers size={17} />
+                        <span>STORE MANAGEMENT</span>
+                    </div>
+
+                    <h1 className="text-3xl md:text-4xl font-bold text-[#203b32]">
                         Category Management
                     </h1>
 
@@ -206,46 +212,132 @@ function Category() {
 
                 <button
                     onClick={() => setShowModal(true)}
-                    className="flex items-center gap-3 bg-[#009b8c] text-white px-6 py-4 rounded-xl font-semibold hover:bg-[#008477] shadow-md"
+                    className="flex items-center gap-3 bg-[#203b32] text-white px-6 py-4 rounded-xl font-semibold hover:bg-[#315b49] shadow-lg shadow-[#203b32]/15 hover:-translate-y-1 transition-all duration-300"
                 >
                     <Plus size={21} />
                     Add Category
                 </button>
+
             </div>
 
             {/* Category Count */}
-            <div className="bg-white rounded-2xl p-7 border border-gray-100 shadow-sm mb-7 flex items-center gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
 
-                <div className="bg-[#edfffb] p-5 rounded-xl text-[#009b8c]">
-                    <Layers size={34} />
+                <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+
+                    <div className="absolute top-0 left-0 w-full h-1 bg-[#608d75]"></div>
+
+                    <div className="flex items-center justify-between">
+
+                        <div>
+                            <p className="text-gray-500 text-sm font-medium">
+                                Total Categories
+                            </p>
+
+                            <h2 className="text-3xl font-bold text-[#203b32] mt-3">
+                                {categories.length}
+                            </h2>
+
+                            <p className="text-xs text-gray-400 mt-2">
+                                Categories in your store
+                            </p>
+                        </div>
+
+                        <div className="bg-[#e8f4ee] text-[#397b5d] p-4 rounded-2xl">
+                            <Layers size={28} />
+                        </div>
+
+                    </div>
                 </div>
 
-                <div>
-                    <p className="text-gray-500">Total Categories</p>
-                    <h2 className="text-3xl font-bold text-[#203047] mt-1">
-                        {categories.length}
-                    </h2>
+                <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+
+                    <div className="absolute top-0 left-0 w-full h-1 bg-green-500"></div>
+
+                    <div className="flex items-center justify-between">
+
+                        <div>
+                            <p className="text-gray-500 text-sm font-medium">
+                                Active Categories
+                            </p>
+
+                            <h2 className="text-3xl font-bold text-[#203b32] mt-3">
+                                {categories.filter(category => category.status).length}
+                            </h2>
+
+                            <p className="text-xs text-gray-400 mt-2">
+                                Currently available
+                            </p>
+                        </div>
+
+                        <div className="bg-green-50 text-green-600 p-4 rounded-2xl">
+                            <FolderOpen size={28} />
+                        </div>
+
+                    </div>
+                </div>
+
+                <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+
+                    <div className="absolute top-0 left-0 w-full h-1 bg-orange-400"></div>
+
+                    <div className="flex items-center justify-between">
+
+                        <div>
+                            <p className="text-gray-500 text-sm font-medium">
+                                Inactive Categories
+                            </p>
+
+                            <h2 className="text-3xl font-bold text-[#203b32] mt-3">
+                                {categories.filter(category => !category.status).length}
+                            </h2>
+
+                            <p className="text-xs text-gray-400 mt-2">
+                                Currently unavailable
+                            </p>
+                        </div>
+
+                        <div className="bg-orange-50 text-orange-500 p-4 rounded-2xl">
+                            <FolderOpen size={28} />
+                        </div>
+
+                    </div>
                 </div>
 
             </div>
 
             {/* Category Table */}
-            <div className="bg-white rounded-2xl p-7 border border-gray-100 shadow-sm">
+            <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
 
-                <h2 className="text-xl font-bold text-[#203047] mb-7">
-                    All Categories
-                </h2>
+                <div className="p-7 flex items-center justify-between flex-wrap gap-3 border-b border-gray-100">
+
+                    <div>
+                        <h2 className="text-xl font-bold text-[#203b32]">
+                            All Categories
+                        </h2>
+
+                        <p className="text-sm text-gray-400 mt-1">
+                            View and manage your store categories.
+                        </p>
+                    </div>
+
+                    <div className="bg-[#e8f4ee] text-[#397b5d] px-4 py-2 rounded-xl text-sm font-semibold">
+                        {categories.length} Categories
+                    </div>
+
+                </div>
 
                 <div className="overflow-x-auto">
+
                     <table className="w-full text-left">
 
                         <thead>
-                            <tr className="bg-gray-50 text-gray-500 text-sm">
-                                <th className="px-5 py-5">IMAGE</th>
-                                <th className="px-5 py-5">CATEGORY NAME</th>
-                                <th className="px-5 py-5">STATUS</th>
-                                <th className="px-5 py-5">CATEGORY ID</th>
-                                <th className="px-5 py-5 text-center">ACTIONS</th>
+                            <tr className="bg-[#f8faf8] text-gray-500 text-xs tracking-wider">
+                                <th className="px-6 py-5 font-semibold">IMAGE</th>
+                                <th className="px-6 py-5 font-semibold">CATEGORY NAME</th>
+                                <th className="px-6 py-5 font-semibold">STATUS</th>
+                                <th className="px-6 py-5 font-semibold">CATEGORY ID</th>
+                                <th className="px-6 py-5 font-semibold text-center">ACTIONS</th>
                             </tr>
                         </thead>
 
@@ -253,96 +345,111 @@ function Category() {
 
                             {loading ? (
                                 <tr>
-                                    <td colSpan="5" className="text-center py-16 text-gray-500">
-                                        Loading categories...
+                                    <td colSpan="5" className="text-center py-20">
+                                        <div className="w-10 h-10 border-4 border-[#dcebe2] border-t-[#397b5d] rounded-full animate-spin mx-auto mb-4"></div>
+                                        <p className="text-gray-500 font-medium">
+                                            Loading categories...
+                                        </p>
                                     </td>
                                 </tr>
                             ) : categories.length === 0 ? (
                                 <tr>
                                     <td colSpan="5" className="py-20 text-center">
-                                        <FolderOpen
-                                            size={45}
-                                            className="mx-auto text-gray-300 mb-5"
-                                        />
-                                        <h3 className="text-lg font-semibold text-gray-500">
-                                            No data found
+
+                                        <div className="w-20 h-20 bg-[#f0f6f2] rounded-3xl flex items-center justify-center mx-auto mb-5">
+                                            <FolderOpen
+                                                size={38}
+                                                className="text-[#608d75]"
+                                            />
+                                        </div>
+
+                                        <h3 className="text-lg font-bold text-[#203b32]">
+                                            No categories found
                                         </h3>
+
                                         <p className="text-gray-400 mt-2">
                                             Add your first category to get started.
                                         </p>
+
                                     </td>
                                 </tr>
                             ) : (
                                 categories.map((category) => (
                                     <tr
                                         key={category._id}
-                                        className="border-b border-gray-100 hover:bg-gray-50"
+                                        className="border-b border-gray-100 hover:bg-[#f8faf8] transition-colors duration-200 group"
                                     >
 
-                                        <td className="px-5 py-4">
+                                        <td className="px-6 py-4">
                                             {category.image ? (
-                                                <img
-                                                    src={category.image}
-                                                    alt={category.name}
-                                                    className="w-14 h-14 object-cover rounded-lg"
-                                                />
+                                                <div className="w-16 h-16 rounded-xl overflow-hidden shadow-sm border border-gray-100">
+                                                    <img
+                                                        src={category.image}
+                                                        alt={category.name}
+                                                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                                                    />
+                                                </div>
                                             ) : (
-                                                <div className="w-14 h-14 bg-gray-100 rounded-lg flex items-center justify-center">
+                                                <div className="w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center">
                                                     <ImagePlus className="text-gray-400" />
                                                 </div>
                                             )}
                                         </td>
 
-                                        <td className="px-5 py-5 font-semibold text-gray-700">
-                                            {category.name}
+                                        <td className="px-6 py-5">
+                                            <p className="font-bold text-[#203b32]">
+                                                {category.name}
+                                            </p>
+                                            <p className="text-xs text-gray-400 mt-1">
+                                                Product Category
+                                            </p>
                                         </td>
 
-
-                                        <td className="px-4 py-3">
+                                        <td className="px-6 py-4">
                                             <button
                                                 onClick={() => handleStatusChange(category)}
-                                                className={`px-3 py-1 rounded-full text-sm font-medium ${category.status
-                                                        ? "bg-green-100 text-green-700"
-                                                        : "bg-red-100 text-red-700"
+                                                className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 hover:scale-105 ${category.status
+                                                    ? "bg-green-50 text-green-700 border border-green-100 hover:bg-green-100"
+                                                    : "bg-red-50 text-red-600 border border-red-100 hover:bg-red-100"
                                                     }`}
                                             >
+                                                <span className={`inline-block w-2 h-2 rounded-full mr-2 ${category.status ? "bg-green-500" : "bg-red-500"}`}></span>
                                                 {category.status ? "Active" : "Inactive"}
                                             </button>
                                         </td>
 
-
-                                        <td className="px-5 py-5 text-gray-500 text-sm">
+                                        <td className="px-6 py-5 text-gray-400 text-xs font-mono">
                                             {category._id}
                                         </td>
 
-                                        <td className="px-5 py-5">
+                                        <td className="px-6 py-5">
                                             <div className="flex items-center justify-center gap-2">
 
                                                 {/* View */}
                                                 <button
                                                     onClick={() => handleView(category)}
-                                                    className="p-2 rounded-lg text-teal-600 bg-teal-50 hover:bg-teal-100"
+                                                    className="p-3 rounded-xl text-teal-600 bg-teal-50 hover:bg-teal-100 hover:scale-110 transition-all duration-200"
                                                     title="View Category"
                                                 >
-                                                    <Eye size={18} />
+                                                    <Eye size={17} />
                                                 </button>
 
                                                 {/* Edit */}
                                                 <button
                                                     onClick={() => handleEdit(category)}
-                                                    className="p-2 rounded-lg text-blue-600 bg-blue-50 hover:bg-blue-100"
+                                                    className="p-3 rounded-xl text-blue-600 bg-blue-50 hover:bg-blue-100 hover:scale-110 transition-all duration-200"
                                                     title="Edit Category"
                                                 >
-                                                    <Pencil size={18} />
+                                                    <Pencil size={17} />
                                                 </button>
 
                                                 {/* Delete */}
                                                 <button
                                                     onClick={() => handleDelete(category._id)}
-                                                    className="p-2 rounded-lg text-red-500 bg-red-50 hover:bg-red-100"
+                                                    className="p-3 rounded-xl text-red-500 bg-red-50 hover:bg-red-100 hover:scale-110 transition-all duration-200"
                                                     title="Delete Category"
                                                 >
-                                                    <Trash2 size={18} />
+                                                    <Trash2 size={17} />
                                                 </button>
 
                                             </div>
@@ -359,29 +466,39 @@ function Category() {
 
             {/* Add Category Modal */}
             {showModal && (
-                <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+                <div className="fixed inset-0 bg-[#142d25]/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
 
-                    <div className="bg-white w-[500px] rounded-2xl p-7 shadow-xl max-h-[90vh] overflow-y-auto">
+                    <div className="bg-white w-full max-w-[520px] rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in duration-200">
 
-                        <div className="flex justify-between items-center mb-6">
-                            <h2 className="text-2xl font-bold text-[#203047]">
-                                {editCategory ? "Edit Category" : "Add New Category"}
-                            </h2>
+                        <div className="bg-[#203b32] px-7 py-6 rounded-t-3xl flex justify-between items-center">
+
+                            <div>
+                                <p className="text-[#d5b79e] text-xs font-semibold tracking-wider mb-1">
+                                    SHOPADMIN
+                                </p>
+
+                                <h2 className="text-2xl font-bold text-white">
+                                    {editCategory ? "Edit Category" : "Add New Category"}
+                                </h2>
+                            </div>
+
                             <button
                                 onClick={() => {
                                     setShowModal(false);
                                     setEditCategory(null);
                                     resetForm();
                                 }}
+                                className="p-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition"
                             >
-                                <X size={23} className="text-gray-500" />
+                                <X size={22} />
                             </button>
+
                         </div>
 
-                        <form onSubmit={handleAddCategory}>
+                        <form onSubmit={handleAddCategory} className="p-7">
 
                             {/* Name */}
-                            <label className="block text-sm font-semibold mb-2">
+                            <label className="block text-sm font-semibold text-[#203b32] mb-2">
                                 Category Name *
                             </label>
 
@@ -390,11 +507,11 @@ function Category() {
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
                                 placeholder="Enter category name"
-                                className="w-full border border-gray-200 rounded-lg p-3 outline-none focus:border-[#009b8c] mb-5"
+                                className="w-full border border-gray-200 rounded-xl p-4 outline-none focus:border-[#608d75] focus:ring-4 focus:ring-[#608d75]/10 mb-6 transition"
                             />
 
                             {/* Description */}
-                            <label className="block text-sm font-semibold mb-2">
+                            <label className="block text-sm font-semibold text-[#203b32] mb-2">
                                 Description
                             </label>
 
@@ -403,31 +520,33 @@ function Category() {
                                 onChange={(e) => setDescription(e.target.value)}
                                 placeholder="Enter category description"
                                 rows="3"
-                                className="w-full border border-gray-200 rounded-lg p-3 outline-none focus:border-[#009b8c] mb-5"
+                                className="w-full border border-gray-200 rounded-xl p-4 outline-none focus:border-[#608d75] focus:ring-4 focus:ring-[#608d75]/10 mb-6 transition resize-none"
                             />
 
                             {/* Image Upload */}
-                            <label className="block text-sm font-semibold mb-2">
+                            <label className="block text-sm font-semibold text-[#203b32] mb-2">
                                 Category Image *
                             </label>
 
-                            <label className="border-2 border-dashed border-gray-300 rounded-xl p-5 flex flex-col items-center justify-center cursor-pointer hover:border-[#009b8c]">
+                            <label className="border-2 border-dashed border-[#c9d9ce] bg-[#f8faf8] rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer hover:border-[#608d75] hover:bg-[#edf5ef] transition-all duration-300">
 
                                 {preview ? (
                                     <img
                                         src={preview}
                                         alt="Preview"
-                                        className="w-32 h-32 object-cover rounded-lg"
+                                        className="w-36 h-36 object-cover rounded-2xl shadow-md"
                                     />
                                 ) : (
                                     <>
-                                        <ImagePlus size={40} className="text-[#009b8c] mb-3" />
+                                        <div className="bg-[#e3f1e8] p-4 rounded-2xl mb-3">
+                                            <ImagePlus size={34} className="text-[#397b5d]" />
+                                        </div>
 
-                                        <p className="text-gray-600 font-medium">
+                                        <p className="text-[#203b32] font-semibold">
                                             Click to upload image
                                         </p>
 
-                                        <p className="text-gray-400 text-sm mt-1">
+                                        <p className="text-gray-400 text-xs mt-2">
                                             PNG, JPG or WEBP
                                         </p>
                                     </>
@@ -443,13 +562,13 @@ function Category() {
                             </label>
 
                             {image && (
-                                <p className="text-sm text-gray-500 mt-2">
+                                <p className="text-sm text-gray-500 mt-3">
                                     Selected: {image.name}
                                 </p>
                             )}
 
                             {/* Buttons */}
-                            <div className="flex justify-end gap-3 mt-7">
+                            <div className="flex justify-end gap-3 mt-8">
 
                                 <button
                                     type="button"
@@ -457,7 +576,7 @@ function Category() {
                                         setShowModal(false);
                                         resetForm();
                                     }}
-                                    className="px-5 py-3 rounded-lg bg-gray-100 text-gray-600"
+                                    className="px-6 py-3 rounded-xl bg-gray-100 text-gray-600 font-semibold hover:bg-gray-200 transition"
                                 >
                                     Cancel
                                 </button>
@@ -465,7 +584,7 @@ function Category() {
                                 <button
                                     type="submit"
                                     disabled={saving}
-                                    className="px-5 py-3 rounded-lg bg-[#009b8c] text-white font-semibold"
+                                    className="px-6 py-3 rounded-xl bg-[#203b32] text-white font-semibold hover:bg-[#315b49] shadow-lg shadow-[#203b32]/15 transition disabled:opacity-60"
                                 >
                                     {saving ? "Saving..." : editCategory ? "Update Category" : "Save Category"}
                                 </button>
@@ -478,65 +597,87 @@ function Category() {
             )}
 
 
+            {/* View Category Modal */}
             {viewCategory && (
-                <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+                <div className="fixed inset-0 bg-[#142d25]/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
 
-                    <div className="bg-white w-[450px] rounded-2xl p-7 shadow-xl">
+                    <div className="bg-white w-full max-w-[470px] rounded-3xl shadow-2xl overflow-hidden">
 
-                        <div className="flex justify-between items-center mb-6">
-                            <h2 className="text-2xl font-bold text-[#203047]">
-                                Category Details
-                            </h2>
+                        <div className="bg-[#203b32] px-7 py-6 flex justify-between items-center">
 
-                            <button onClick={() => setViewCategory(null)}>
-                                <X size={23} className="text-gray-500" />
+                            <div>
+                                <p className="text-[#d5b79e] text-xs font-semibold tracking-wider mb-1">
+                                    SHOPADMIN
+                                </p>
+
+                                <h2 className="text-2xl font-bold text-white">
+                                    Category Details
+                                </h2>
+                            </div>
+
+                            <button
+                                onClick={() => setViewCategory(null)}
+                                className="p-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition"
+                            >
+                                <X size={22} />
                             </button>
-                        </div>
-
-                        {viewCategory.image && (
-                            <img
-                                src={viewCategory.image}
-                                alt={viewCategory.name}
-                                className="w-full h-48 object-cover rounded-xl mb-5"
-                            />
-                        )}
-
-                        <div className="space-y-4">
-
-                            <div>
-                                <p className="text-sm text-gray-400">Category Name</p>
-                                <p className="font-semibold text-gray-700">
-                                    {viewCategory.name}
-                                </p>
-                            </div>
-
-                            <div>
-                                <p className="text-sm text-gray-400">Description</p>
-                                <p className="text-gray-700">
-                                    {viewCategory.description || "No description"}
-                                </p>
-                            </div>
-
-                            <div>
-                                <p className="text-sm text-gray-400">Category ID</p>
-                                <p className="text-sm text-gray-600 break-all">
-                                    {viewCategory._id}
-                                </p>
-                            </div>
 
                         </div>
 
-                        <button
-                            onClick={() => setViewCategory(null)}
-                            className="w-full mt-7 bg-[#009b8c] text-white py-3 rounded-lg font-semibold"
-                        >
-                            Close
-                        </button>
+                        <div className="p-7">
 
+                            {viewCategory.image && (
+                                <div className="rounded-2xl overflow-hidden mb-6 shadow-sm">
+                                    <img
+                                        src={viewCategory.image}
+                                        alt={viewCategory.name}
+                                        className="w-full h-52 object-cover"
+                                    />
+                                </div>
+                            )}
+
+                            <div className="space-y-5">
+
+                                <div>
+                                    <p className="text-xs font-semibold tracking-wider text-gray-400 uppercase mb-1">
+                                        Category Name
+                                    </p>
+                                    <p className="font-bold text-lg text-[#203b32]">
+                                        {viewCategory.name}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="text-xs font-semibold tracking-wider text-gray-400 uppercase mb-1">
+                                        Description
+                                    </p>
+                                    <p className="text-gray-600">
+                                        {viewCategory.description || "No description"}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="text-xs font-semibold tracking-wider text-gray-400 uppercase mb-1">
+                                        Category ID
+                                    </p>
+                                    <p className="text-xs text-gray-500 break-all font-mono bg-gray-50 p-3 rounded-xl">
+                                        {viewCategory._id}
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <button
+                                onClick={() => setViewCategory(null)}
+                                className="w-full mt-7 bg-[#203b32] text-white py-3.5 rounded-xl font-semibold hover:bg-[#315b49] transition shadow-md"
+                            >
+                                Close
+                            </button>
+
+                        </div>
                     </div>
                 </div>
             )}
-
 
         </div>
     );

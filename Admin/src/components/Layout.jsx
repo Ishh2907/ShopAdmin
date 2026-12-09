@@ -6,7 +6,8 @@ import {
   Package,
   Store,
   Search,
-  LogOut
+  LogOut,
+  Users
 } from "lucide-react";
 import useAuth from '../hooks/useAuth'
 
@@ -16,23 +17,30 @@ function Layout({ children }) {
   const { user } = useAuth();
   console.log("Logged in user in Layout:", user);
 
-  const menuItems = [
+ const menuItems = [
+  {
+    name: "Dashboard",
+    path: "/admin/dashboard",
+    icon: LayoutDashboard
+  },
+  {
+    name: "Category",
+    path: "/admin/category",
+    icon: Layers
+  },
+  {
+    name: "Products",
+    path: "/admin/product",
+    icon: Package
+  },
+  ...(user?.role === "superadmin" ? [
     {
-      name: "Dashboard",
-      path: "/admin/dashboard",
-      icon: LayoutDashboard
-    },
-    {
-      name: "Category",
-      path: "/admin/category",
-      icon: Layers
-    },
-    {
-      name: "Products",
-      path: "/admin/product",
-      icon: Package
+      name: "Users",
+      path: "/admin/users",
+      icon: Users
     }
-  ];
+  ] : [])
+];
 
   const handleLogout = () => {
     localStorage.removeItem("isLoggedIn");
@@ -46,7 +54,9 @@ function Layout({ children }) {
   const adminRole =
     user?.role === "admin"
       ? "Administrator"
-      : user?.role || "User";
+      : user?.role === "superadmin"
+        ? "Super Administrator"
+        : "User";
 
   return (
     <div className="min-h-screen bg-[#f8f5ed] flex">
@@ -79,11 +89,10 @@ function Layout({ children }) {
               <Link
                 key={item.name}
                 to={item.path}
-                className={`flex items-center gap-5 px-5 py-4 mb-2 rounded-xl font-medium transition ${
-                  active
+                className={`flex items-center gap-5 px-5 py-4 mb-2 rounded-xl font-medium transition ${active
                     ? "bg-[#608d75] text-white shadow-md"
                     : "text-gray-300 hover:bg-[#345447]"
-                }`}
+                  }`}
               >
                 <Icon size={23} />
                 <span>{item.name}</span>
@@ -136,8 +145,8 @@ function Layout({ children }) {
                   {adminName}
                 </p>
 
-                <p className="text-sm text-gray-400 capitalize">
-                  {adminRole}
+                <p className="text-sm text-gray-400">
+                  {user?.email || "No email"}
                 </p>
               </div>
             </div>
